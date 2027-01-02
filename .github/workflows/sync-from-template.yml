@@ -17,7 +17,7 @@ env:
 
 jobs:
   prepare-template:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event.repository.private && vars.RUNNER_LABEL) || 'ubuntu-latest' }}
     outputs:
       template_repo: ${{ steps.template.outputs.template_repo }}
       template_tag: ${{ steps.get-tag.outputs.template_tag }}
@@ -106,7 +106,7 @@ jobs:
           echo "repos_matrix=$JSON_ARRAY" >> "$GITHUB_OUTPUT"
 
   sync-repos:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event.repository.private && vars.RUNNER_LABEL) || 'ubuntu-latest' }}
     needs: prepare-template
     strategy:
       fail-fast: false
